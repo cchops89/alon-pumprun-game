@@ -647,12 +647,12 @@
 
         player.spriteSheet.src = 'alon-sprite-sheet.png';
 
-        // Narc supporter
+        // Narc supporter (flying with jetpack)
         const narc = {
-            x: -200,
-            y: 420,
-            width: 60,
-            height: 80,
+            x: -300,
+            y: 150,
+            width: 240,
+            height: 120,
             active: false,
             message: '',
             spriteSheet: new Image(),
@@ -671,7 +671,7 @@
             console.error('Failed to load Narc sprite sheet');
         };
 
-        narc.spriteSheet.src = 'narc-sprite-sheet.png';
+        narc.spriteSheet.src = 'narc-sprite-sheet.png?v=2';
 
         // Ground sprite
         const groundSprite = {
@@ -845,10 +845,11 @@
             };
         }
 
-        // Spawn Narc support
+        // Spawn Narc support (flying through the sky)
         function spawnNarc() {
             narc.active = true;
-            narc.x = -200;
+            narc.x = -300;
+            narc.y = 80 + Math.random() * 200; // Random height in the sky
             narc.message = narcMessages[Math.floor(Math.random() * narcMessages.length)];
         }
 
@@ -1030,7 +1031,7 @@
             ctx.restore();
         }
 
-        // Draw Narc (sprite sheet supporter character)
+        // Draw Narc (flying jetpack character - single frame)
         function drawNarc() {
             if (!narc.active) return;
 
@@ -1039,25 +1040,15 @@
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(narc.x, narc.y, narc.width, narc.height);
             } else {
-                // Waving animation - cycle through 6 frames (same as ALON)
-                const waveFrame = Math.floor(Date.now() / 150) % 6;
-                let frameX = waveFrame;
-                let frameY = 0;
-
-                // Draw the sprite from the sheet
+                // Draw the entire image (single frame, no animation)
                 ctx.drawImage(
                     narc.spriteSheet,
-                    frameX * narc.frameWidth, // source X
-                    frameY * narc.frameHeight, // source Y
-                    narc.frameWidth, // source width
-                    narc.frameHeight, // source height
-                    narc.x, // destination X
-                    narc.y, // destination Y
-                    narc.width, // destination width
-                    narc.height // destination height
+                    narc.x,
+                    narc.y,
+                    narc.width,
+                    narc.height
                 );
             }
-
         }
 
         // Draw obstacle
@@ -1275,12 +1266,12 @@
                 narcTimer = 0;
             }
 
-            // Update Narc
+            // Update Narc (flying through)
             if (narc.active) {
-                narc.x += 8;
+                narc.x += 10; // Faster since flying with jetpack
                 if (narc.x > canvas.width) {
                     narc.active = false;
-                    narc.x = -200;
+                    narc.x = -300;
                 }
             }
         }
